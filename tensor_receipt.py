@@ -6,8 +6,7 @@ from pathlib import Path
 import sys
 
 from spec import load
-from tensor import receipt
-from wire import replies
+from wire import receipts
 
 
 def main():
@@ -21,9 +20,8 @@ def main():
         reference = load(args.reference)
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    for reply, value in enumerate(replies(sys.stdin.fileno(), args.chunk_size)):
-        row = receipt(value, reference)
-        print(json.dumps({'reply': reply, **row}, separators=(',', ':')), flush=True)
+    for receipt in receipts(sys.stdin.fileno(), args.chunk_size, reference):
+        print(json.dumps(receipt, separators=(',', ':')), flush=True)
 
 
 if __name__ == '__main__':
